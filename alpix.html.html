@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alpix by WeAI — Location de Machines de Chantier</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #000000;
+    --white: #ffffff;
+    --gray-100: #f5f5f5;
+    --gray-200: #e0e0e0;
+    --gray-400: #999999;
+    --gray-600: #555555;
+    --gray-800: #1a1a1a;
+    --gray-900: #0d0d0d;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--black);
+    overflow-x: hidden;
+  }
+
+  /* BETA BANNER */
+  .beta-banner {
+    background: var(--black);
+    color: var(--white);
+    text-align: center;
+    padding: 10px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* NAV */
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 60px;
+    border-bottom: 1px solid var(--gray-200);
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 30px;
+    letter-spacing: 4px;
+    color: var(--black);
+    text-decoration: none;
+  }
+
+  .logo span {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    color: var(--gray-400);
+    display: block;
+    text-transform: uppercase;
+    margin-top: -5px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+    align-items: center;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--gray-600);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--black); }
+
+  .nav-cta {
+    background: var(--black) !important;
+    color: var(--white) !important;
+    padding: 12px 28px !important;
+    border-radius: 2px;
+    font-size: 12px !important;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  /* HERO with crane SVG background */
+  .hero {
+    position: relative;
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: var(--black);
+    color: var(--white);
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    opacity: 0.12;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+  }
+
+  .hero-bg svg {
+    width: 70%;
+    height: 90%;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 100px 60px;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.08);
+    color: var(--gray-400);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    border-radius: 2px;
+    margin-bottom: 32px;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(60px, 9vw, 130px);
+    line-height: 0.92;
+    letter-spacing: 2px;
+    margin-bottom: 40px;
+    max-width: 800px;
+    color: var(--white);
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: rgba(255,255,255,0.3);
+  }
+
+  .hero-desc {
+    font-size: 17px;
+    color: rgba(255,255,255,0.5);
+    max-width: 480px;
+    line-height: 1.7;
+    margin-bottom: 48px;
+    font-weight: 300;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--white);
+    color: var(--black);
+    border: none;
+    padding: 18px 44px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+
+  .btn-primary:hover {
+    background: var(--gray-200);
+    transform: translateY(-2px);
+  }
+
+  .btn-ghost {
+    color: rgba(255,255,255,0.5);
+    font-size: 14px;
+    cursor: pointer;
+    background: none;
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 18px 32px;
+    font-family: 'DM Sans', sans-serif;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+
+  .btn-ghost:hover {
+    border-color: rgba(255,255,255,0.4);
+    color: var(--white);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 60px;
+    margin-top: 80px;
+    padding-top: 60px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    flex-wrap: wrap;
+  }
+
+  .stat-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    letter-spacing: 2px;
+    line-height: 1;
+    color: var(--white);
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-top: 4px;
+  }
+
+  /* SECTIONS */
+  .section {
+    padding: 100px 60px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 5vw, 72px);
+    letter-spacing: 2px;
+    margin-bottom: 60px;
+    line-height: 1;
+  }
+
+  /* HOW IT WORKS */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--gray-200);
+  }
+
+  .step {
+    background: var(--white);
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .step::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 0;
+    background: var(--black);
+    transition: height 0.4s ease;
+  }
+
+  .step:hover::before { height: 100%; }
+
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 90px;
+    color: var(--gray-100);
+    line-height: 1;
+    margin-bottom: 20px;
+  }
+
+  .step h3 {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .step p {
+    font-size: 14px;
+    color: var(--gray-600);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* COMPANIES */
+  .companies-section {
+    background: var(--gray-900);
+    color: var(--white);
+    padding: 100px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .companies-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Crect width='60' height='60' fill='none'/%3E%3Ccircle cx='30' cy='30' r='1' fill='rgba(255,255,255,0.03)'/%3E%3C/svg%3E");
+  }
+
+  .companies-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .companies-section .section-label { color: rgba(255,255,255,0.25); }
+  .companies-section .section-title { color: var(--white); }
+
+  .companies-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: #1a1a1a;
+  }
+
+  .company-card {
+    background: var(--gray-900);
+    padding: 36px;
+    cursor: pointer;
+    transition: background 0.2s;
+    border-top: 1px solid #1a1a1a;
+  }
+
+  .company-card:hover { background: #111; }
+
+  .company-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .company-logo {
+    width: 44px;
+    height: 44px;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    color: var(--white);
+    flex-shrink: 0;
+  }
+
+  .company-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--white);
+  }
+
+  .company-region {
+    font-size: 11px;
+    color: var(--gray-600);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 2px;
+  }
+
+  .company-machines {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .machine-tag {
+    background: #111;
+    color: var(--gray-600);
+    font-size: 11px;
+    padding: 5px 10px;
+    border-radius: 2px;
+    letter-spacing: 0.5px;
+    border: 1px solid #222;
+  }
+
+  /* MACHINE VISUAL SECTION */
+  .visual-section {
+    background: var(--black);
+    padding: 0;
+    overflow: hidden;
+    position: relative;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .visual-section svg {
+    width: 100%;
+    height: 100%;
+    opacity: 0.15;
+  }
+
+  .visual-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .visual-overlay h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 6vw, 80px);
+    letter-spacing: 4px;
+    color: var(--white);
+    text-align: center;
+  }
+
+  .visual-overlay p {
+    color: rgba(255,255,255,0.4);
+    font-size: 15px;
+    text-align: center;
+    max-width: 500px;
+    font-weight: 300;
+  }
+
+  /* PRICING */
+  .pricing-section {
+    padding: 100px 60px;
+    background: var(--gray-100);
+  }
+
+  .pricing-inner { max-width: 1400px; margin: 0 auto; }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--gray-200);
+    margin-top: 60px;
+  }
+
+  .pricing-card {
+    background: var(--white);
+    padding: 48px 40px;
+  }
+
+  .pricing-card.featured {
+    background: var(--black);
+    color: var(--white);
+  }
+
+  .pricing-badge {
+    display: inline-block;
+    background: var(--white);
+    color: var(--black);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+
+  .pricing-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-bottom: 24px;
+  }
+
+  .pricing-card.featured .pricing-label { color: rgba(255,255,255,0.3); }
+
+  .pricing-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px;
+    letter-spacing: 2px;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .pricing-period {
+    font-size: 13px;
+    color: var(--gray-400);
+    margin-bottom: 32px;
+  }
+
+  .pricing-features {
+    list-style: none;
+    margin-bottom: 40px;
+  }
+
+  .pricing-features li {
+    font-size: 13px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--gray-100);
+    color: var(--gray-600);
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .pricing-card.featured .pricing-features li {
+    border-color: #1a1a1a;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .pricing-features li::before {
+    content: "—";
+    color: var(--gray-300);
+    font-size: 12px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .btn-outline {
+    width: 100%;
+    background: none;
+    border: 1px solid var(--black);
+    color: var(--black);
+    padding: 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+
+  .btn-outline:hover { background: var(--black); color: var(--white); }
+
+  .pricing-card.featured .btn-outline {
+    border-color: rgba(255,255,255,0.3);
+    color: var(--white);
+  }
+
+  .pricing-card.featured .btn-outline:hover {
+    background: var(--white);
+    color: var(--black);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    color: var(--white);
+    padding: 60px;
+  }
+
+  .footer-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 4px;
+  }
+
+  .footer-info { font-size: 12px; color: rgba(255,255,255,0.25); text-align: center; line-height: 1.8; }
+  .footer-contact { font-size: 13px; color: rgba(255,255,255,0.4); }
+
+  /* CHAT */
+  #chat-section {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: var(--white);
+    z-index: 1000;
+    flex-direction: column;
+  }
+
+  #chat-section.active { display: flex; }
+
+  .chat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    border-bottom: 1px solid var(--gray-200);
+  }
+
+  .chat-header-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 3px;
+  }
+
+  .chat-close {
+    background: none;
+    border: 1px solid var(--gray-200);
+    padding: 10px 20px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    border-radius: 2px;
+    color: var(--gray-600);
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+
+  .chat-close:hover { background: var(--black); color: var(--white); border-color: var(--black); }
+
+  .chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 40px;
+    max-width: 760px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .message { margin-bottom: 24px; animation: fadeUp 0.3s ease; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .message.user { display: flex; justify-content: flex-end; }
+
+  .message.user .bubble {
+    background: var(--black);
+    color: var(--white);
+    padding: 14px 20px;
+    border-radius: 2px;
+    max-width: 65%;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .message.ai .bubble {
+    background: var(--gray-100);
+    color: var(--black);
+    padding: 20px 24px;
+    border-radius: 2px;
+    max-width: 85%;
+    font-size: 14px;
+    line-height: 1.8;
+    border-left: 3px solid var(--black);
+  }
+
+  .msg-sender {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--gray-400);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+
+  .typing {
+    display: flex;
+    gap: 6px;
+    padding: 18px 24px;
+    background: var(--gray-100);
+    border-radius: 2px;
+    width: fit-content;
+    border-left: 3px solid var(--black);
+  }
+
+  .dot {
+    width: 7px; height: 7px;
+    background: var(--gray-400);
+    border-radius: 50%;
+    animation: bounce 1.2s infinite;
+  }
+
+  .dot:nth-child(2) { animation-delay: 0.2s; }
+  .dot:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes bounce {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-6px); }
+  }
+
+  .chat-input-area {
+    padding: 20px 40px 24px;
+    border-top: 1px solid var(--gray-200);
+    max-width: 760px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .sug-btn {
+    background: none;
+    border: 1px solid var(--gray-200);
+    padding: 8px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: var(--gray-600);
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.15s;
+  }
+
+  .sug-btn:hover { border-color: var(--black); color: var(--black); }
+
+  .input-row { display: flex; gap: 10px; align-items: flex-end; }
+
+  .chat-input {
+    flex: 1;
+    border: 1px solid var(--gray-200);
+    padding: 14px 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    border-radius: 2px;
+    resize: none;
+    outline: none;
+    color: var(--black);
+    background: var(--white);
+    transition: border-color 0.2s;
+    min-height: 52px;
+    max-height: 120px;
+  }
+
+  .chat-input:focus { border-color: var(--black); }
+  .chat-input::placeholder { color: var(--gray-400); }
+
+  .send-btn {
+    background: var(--black);
+    color: var(--white);
+    border: none;
+    padding: 14px 28px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border-radius: 2px;
+    height: 52px;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+
+  .send-btn:hover { background: var(--gray-800); }
+  .send-btn:disabled { background: var(--gray-400); cursor: not-allowed; }
+
+  .api-setup {
+    background: var(--gray-100);
+    border: 1px solid var(--gray-200);
+    padding: 20px;
+    border-radius: 2px;
+    margin-bottom: 24px;
+    display: none;
+  }
+
+  .api-setup.show { display: block; }
+
+  .api-setup p { font-size: 13px; color: var(--gray-600); margin-bottom: 12px; }
+
+  .api-row { display: flex; gap: 8px; }
+
+  .api-input {
+    flex: 1;
+    border: 1px solid var(--gray-200);
+    padding: 10px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    border-radius: 2px;
+    outline: none;
+    color: var(--black);
+  }
+
+  .api-input:focus { border-color: var(--black); }
+
+  .api-save {
+    background: var(--black);
+    color: var(--white);
+    border: none;
+    padding: 10px 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    border-radius: 2px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    .hero-content { padding: 60px 24px; }
+    .hero h1 { font-size: 52px; }
+    .hero-stats { gap: 32px; }
+    .section { padding: 60px 24px; }
+    .steps-grid, .companies-grid, .pricing-grid { grid-template-columns: 1fr; }
+    .companies-section, .pricing-section { padding: 60px 24px; }
+    footer { padding: 40px 24px; }
+    .footer-inner { flex-direction: column; gap: 24px; text-align: center; }
+    .chat-messages, .chat-input-area { padding: 20px 20px; }
+    .message.user .bubble, .message.ai .bubble { max-width: 95%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="beta-banner">Alpix est en version Beta — pour démonstration uniquement</div>
+
+<nav>
+  <a href="#" class="logo">ALPIX<span>by WeAI</span></a>
+  <ul class="nav-links">
+    <li><a href="#how">Comment ça marche</a></li>
+    <li><a href="#companies">Partenaires</a></li>
+    <li><a href="#pricing">Tarifs entreprises</a></li>
+    <li><a href="#" class="nav-cta" onclick="openChat(); return false;">Trouver une machine</a></li>
+  </ul>
+</nav>
+
+<!-- HERO with crane SVG -->
+<section class="hero">
+  <div class="hero-bg">
+    <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="white" stroke-width="1.5">
+      <!-- Tower Crane -->
+      <line x1="400" y1="600" x2="400" y2="100"/>
+      <line x1="380" y1="580" x2="420" y2="580"/>
+      <line x1="370" y1="560" x2="430" y2="560"/>
+      <line x1="360" y1="540" x2="440" y2="540"/>
+      <!-- Diagonal supports -->
+      <line x1="400" y1="200" x2="380" y2="580"/>
+      <line x1="400" y1="200" x2="420" y2="580"/>
+      <!-- Horizontal jib -->
+      <line x1="200" y1="100" x2="600" y2="100"/>
+      <!-- Counter jib -->
+      <line x1="400" y1="100" x2="200" y2="100"/>
+      <!-- Jib cables -->
+      <line x1="400" y1="80" x2="200" y2="100"/>
+      <line x1="400" y1="80" x2="600" y2="100"/>
+      <line x1="400" y1="80" x2="400" y2="60"/>
+      <!-- Hook cable -->
+      <line x1="550" y1="100" x2="550" y2="300"/>
+      <rect x="535" y="295" width="30" height="20" rx="2"/>
+      <!-- Second smaller crane -->
+      <line x1="650" y1="600" x2="650" y2="200"/>
+      <line x1="635" y1="580" x2="665" y2="580"/>
+      <line x1="628" y1="560" x2="672" y2="560"/>
+      <line x1="520" y1="200" x2="750" y2="200"/>
+      <line x1="650" y1="180" x2="520" y2="200"/>
+      <line x1="650" y1="180" x2="750" y2="200"/>
+      <line x1="710" y1="200" x2="710" y2="380"/>
+      <rect x="698" y="375" width="24" height="16" rx="2"/>
+      <!-- Excavator silhouette -->
+      <rect x="30" y="480" width="160" height="60" rx="4"/>
+      <rect x="50" y="440" width="100" height="44" rx="4"/>
+      <circle cx="60" cy="545" r="18"/>
+      <circle cx="160" cy="545" r="18"/>
+      <!-- Excavator arm -->
+      <line x1="140" y1="440" x2="200" y2="380"/>
+      <line x1="200" y1="380" x2="240" y2="430"/>
+      <line x1="240" y1="430" x2="270" y2="400"/>
+      <rect x="255" y="390" width="30" height="20" rx="2"/>
+      <!-- Ground line -->
+      <line x1="0" y1="560" x2="800" y2="560" stroke-dasharray="8,4" opacity="0.3"/>
+      <!-- Building structure -->
+      <rect x="480" y="300" width="120" height="260"/>
+      <line x1="480" y1="340" x2="600" y2="340"/>
+      <line x1="480" y1="380" x2="600" y2="380"/>
+      <line x1="480" y1="420" x2="600" y2="420"/>
+      <line x1="480" y1="460" x2="600" y2="460"/>
+      <line x1="480" y1="500" x2="600" y2="500"/>
+      <line x1="540" y1="300" x2="540" y2="560"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-tag">IA · Location · Chantier · Suisse</div>
+    <h1>LA BONNE<br>MACHINE,<br><em>EN QUELQUES</em><br>SECONDES.</h1>
+    <p class="hero-desc">Décrivez votre projet. Notre IA analyse vos besoins et vous connecte aux meilleures entreprises de location en Suisse.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="openChat()">Trouver ma machine →</button>
+      <button class="btn-ghost" onclick="document.getElementById('companies').scrollIntoView({behavior:'smooth'})">Voir les partenaires</button>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-number">100%</div><div class="stat-label">Gratuit pour vous</div></div>
+      <div><div class="stat-number">24/7</div><div class="stat-label">Disponible</div></div>
+      <div><div class="stat-number">CH</div><div class="stat-label">Toute la Suisse</div></div>
+      <div><div class="stat-number">IA</div><div class="stat-label">Conseils intelligents</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how">
+  <div class="section-label">Processus</div>
+  <h2 class="section-title">COMMENT ÇA MARCHE</h2>
+  <div class="steps-grid">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h3>Décrivez votre projet</h3>
+      <p>Répondez à quelques questions : type de travaux, région, budget, durée. Notre IA guide chaque étape simplement.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h3>L'IA analyse vos besoins</h3>
+      <p>L'intelligence artificielle identifie la machine exacte et filtre les entreprises disponibles dans votre région suisse.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h3>On vous propose les meilleures offres</h3>
+      <p>Recevez une sélection personnalisée avec disponibilités, tarifs et coordonnées directes des entreprises partenaires.</p>
+    </div>
+  </div>
+</section>
+
+<!-- VISUAL DIVIDER -->
+<div class="visual-section">
+  <svg viewBox="0 0 1200 400" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="white" stroke-width="1" preserveAspectRatio="xMidYMid slice">
+    <!-- Multiple cranes panorama -->
+    <line x1="100" y1="400" x2="100" y2="80"/><line x1="80" y1="380" x2="120" y2="380"/><line x1="70" y1="360" x2="130" y2="360"/><line x1="0" y1="80" x2="250" y2="80"/><line x1="100" y1="60" x2="0" y2="80"/><line x1="100" y1="60" x2="250" y2="80"/><line x1="200" y1="80" x2="200" y2="220"/>
+    <line x1="350" y1="400" x2="350" y2="60"/><line x1="330" y1="380" x2="370" y2="380"/><line x1="320" y1="355" x2="380" y2="355"/><line x1="150" y1="60" x2="550" y2="60"/><line x1="350" y1="40" x2="150" y2="60"/><line x1="350" y1="40" x2="550" y2="60"/><line x1="480" y1="60" x2="480" y2="250"/>
+    <line x1="700" y1="400" x2="700" y2="50"/><line x1="675" y1="375" x2="725" y2="375"/><line x1="665" y1="348" x2="735" y2="348"/><line x1="480" y1="50" x2="900" y2="50"/><line x1="700" y1="30" x2="480" y2="50"/><line x1="700" y1="30" x2="900" y2="50"/><line x1="820" y1="50" x2="820" y2="280"/>
+    <line x1="1050" y1="400" x2="1050" y2="90"/><line x1="1030" y1="380" x2="1070" y2="380"/><line x1="1020" y1="358" x2="1080" y2="358"/><line x1="880" y1="90" x2="1200" y2="90"/><line x1="1050" y1="70" x2="880" y2="90"/><line x1="1050" y1="70" x2="1200" y2="90"/><line x1="1150" y1="90" x2="1150" y2="260"/>
+    <!-- Ground -->
+    <line x1="0" y1="370" x2="1200" y2="370" stroke-dasharray="10,6" opacity="0.3"/>
+  </svg>
+  <div class="visual-overlay">
+    <h2>L'IA AU SERVICE<br>DU CHANTIER</h2>
+    <p>Une technologie pensée pour les professionnels de la construction en Suisse</p>
+  </div>
+</div>
+
+<!-- COMPANIES -->
+<section class="companies-section" id="companies">
+  <div class="companies-inner">
+    <div class="section-label">Partenaires vérifiés</div>
+    <h2 class="section-title">ENTREPRISES PARTENAIRES</h2>
+    <div class="companies-grid">
+      <div class="company-card">
+        <div class="company-header"><div class="company-logo">AM</div><div><div class="company-name">AlpMachines SA</div><div class="company-region">Zürich · Zoug · Schwytz</div></div></div>
+        <div class="company-machines"><span class="machine-tag">Excavateurs</span><span class="machine-tag">Bulldozers</span><span class="machine-tag">Grues</span><span class="machine-tag">Compacteurs</span></div>
+      </div>
+      <div class="company-card">
+        <div class="company-header"><div class="company-logo">CP</div><div><div class="company-name">ConstructPro Geneva</div><div class="company-region">Genève · Vaud · Valais</div></div></div>
+        <div class="company-machines"><span class="machine-tag">Démolition</span><span class="machine-tag">Compacteurs</span><span class="machine-tag">Nacelles</span><span class="machine-tag">Mini-pelles</span></div>
+      </div>
+      <div class="company-card">
+        <div class="company-header"><div class="company-logo">BT</div><div><div class="company-name">BauTech Bern</div><div class="company-region">Berne · Fribourg · Soleure</div></div></div>
+        <div class="company-machines"><span class="machine-tag">Foreuses</span><span class="machine-tag">Transport</span><span class="machine-tag">Télescopiques</span><span class="machine-tag">Bennes</span></div>
+      </div>
+      <div class="company-card">
+        <div class="company-header"><div class="company-logo">HR</div><div><div class="company-name">Helvetia Rent AG</div><div class="company-region">Bâle · Argovie · Jura</div></div></div>
+        <div class="company-machines"><span class="machine-tag">Grues mobiles</span><span class="machine-tag">Chariots élévateurs</span><span class="machine-tag">Compresseurs</span></div>
+      </div>
+      <div class="company-card">
+        <div class="company-header"><div class="company-logo">TL</div><div><div class="company-name">TicinoLoc Macchine</div><div class="company-region">Tessin · Italie du Nord</div></div></div>
+        <div class="company-machines"><span class="machine-tag">Mini-excavateurs</span><span class="machine-tag">Rouleaux</span><span class="machine-tag">Finisseurs</span></div>
+      </div>
+      <div class="company-card">
+        <div class="company-header"><div class="company-logo">NM</div><div><div class="company-name">Nord Mach Luzern</div><div class="company-region">Lucerne · Obwald · Uri</div></div></div>
+        <div class="company-machines"><span class="machine-tag">Foreuses de pieux</span><span class="machine-tag">Pompes à béton</span><span class="machine-tag">Malaxeurs</span></div>
+      </div>
+      <div class="company-card">
+        <div class="company-header"><div class="company-logo">ES</div><div><div class="company-name">EastSwiss Heavy</div><div class="company-region">St-Gall · Appenzell · Thurgovie</div></div></div>
+        <div class="company-machines"><span class="machine-tag">Pelles sur chenilles</span><span class="machine-tag">Tombereaux</span><span class="machine-tag">Niveleuses</span></div>
+      </div>
+      <div class="company-card">
+        <div class="company-header"><div class="company-logo">RG</div><div><div class="company-name">Rhône Grues SA</div><div class="company-region">Valais · Haute-Savoie</div></div></div>
+        <div class="company-machines"><span class="machine-tag">Grues à tour</span><span class="machine-tag">Grues automotrices</span><span class="machine-tag">Nacelles</span></div>
+      </div>
+      <div class="company-card">
+        <div class="company-header"><div class="company-logo">PL</div><div><div class="company-name">PlatineLocation Neuch</div><div class="company-region">Neuchâtel · Jura · Berne</div></div></div>
+        <div class="company-machines"><span class="machine-tag">Chargeuses</span><span class="machine-tag">Bouteurs</span><span class="machine-tag">Scrapers</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING FOR COMPANIES -->
+<section class="pricing-section" id="pricing">
+  <div class="pricing-inner">
+    <div class="section-label">Pour les entreprises</div>
+    <h2 class="section-title">FIGUREZ SUR ALPIX</h2>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="pricing-label">Basic</div>
+        <div class="pricing-price">99</div>
+        <div class="pricing-period">CHF / mois</div>
+        <ul class="pricing-features">
+          <li>Profil entreprise complet</li>
+          <li>Jusqu'à 10 machines listées</li>
+          <li>Apparition dans les résultats IA</li>
+          <li>Support email</li>
+        </ul>
+        <button class="btn-outline" onclick="window.location.href='mailto:alpix.support@gmail.com'">Nous contacter</button>
+      </div>
+      <div class="pricing-card featured">
+        <div class="pricing-badge">Populaire</div>
+        <div class="pricing-label">Premium</div>
+        <div class="pricing-price">299</div>
+        <div class="pricing-period">CHF / mois</div>
+        <ul class="pricing-features">
+          <li>Tout ce qui est dans Basic</li>
+          <li>Machines illimitées</li>
+          <li>Priorité dans les résultats IA</li>
+          <li>Badge entreprise vérifiée</li>
+          <li>Statistiques de visibilité</li>
+        </ul>
+        <button class="btn-outline" onclick="window.location.href='mailto:alpix.support@gmail.com'">Nous contacter</button>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-label">Elite</div>
+        <div class="pricing-price">599</div>
+        <div class="pricing-period">CHF / mois</div>
+        <ul class="pricing-features">
+          <li>Tout ce qui est dans Premium</li>
+          <li>Mise en avant garantie</li>
+          <li>Page entreprise personnalisée</li>
+          <li>Support dédié prioritaire</li>
+          <li>Rapport mensuel détaillé</li>
+        </ul>
+        <button class="btn-outline" onclick="window.location.href='mailto:alpix.support@gmail.com'">Nous contacter</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">ALPIX</div>
+    <div class="footer-info">Alpix par WeAI — Version Beta<br><span style="font-size:11px;">© 2026 WeAI. Tous droits réservés.</span></div>
+    <div class="footer-contact">alpix.support@gmail.com</div>
+  </div>
+</footer>
+
+<!-- CHAT -->
+<div id="chat-section">
+  <div class="chat-header">
+    <div class="chat-header-logo">ALPIX <span style="font-family:'DM Sans';font-size:10px;color:#999;letter-spacing:1px;font-weight:400;">by WeAI</span></div>
+    <button class="chat-close" onclick="closeChat()">← Retour</button>
+  </div>
+
+  <div class="chat-messages" id="chat-messages">
+    <div class="api-setup show" id="api-setup">
+      <p><strong>Configuration requise :</strong> Entrez votre clé API Anthropic pour activer l'IA.</p>
+      <div class="api-row">
+        <input type="password" class="api-input" id="api-key-input" placeholder="sk-ant-..."/>
+        <button class="api-save" onclick="saveApiKey()">Activer</button>
+      </div>
+    </div>
+    <div id="msgs">
+      <div class="message ai">
+        <div class="msg-sender">Alpix</div>
+        <div class="bubble">Bonjour ! Je suis <strong>Alpix</strong>, votre conseiller IA en location de machines de chantier, créé par WeAI.<br><br>Je vais vous aider à trouver la machine qu'il vous faut en Suisse. Commençons — <strong>Quel type de travaux devez-vous réaliser ?</strong></div>
+      </div>
+    </div>
+    <div id="typing" style="display:none;">
+      <div class="message ai">
+        <div class="msg-sender">Alpix</div>
+        <div class="typing"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chat-input-area">
+    <div class="suggestions" id="sugg">
+      <button class="sug-btn" onclick="useSug(this)">Terrassement</button>
+      <button class="sug-btn" onclick="useSug(this)">Démolition</button>
+      <button class="sug-btn" onclick="useSug(this)">Forage</button>
+      <button class="sug-btn" onclick="useSug(this)">Transport</button>
+      <button class="sug-btn" onclick="useSug(this)">Travaux en hauteur</button>
+    </div>
+    <div class="input-row">
+      <textarea class="chat-input" id="inp" placeholder="Décrivez votre projet de construction..." rows="1" onkeydown="onKey(event)" oninput="resize(this)"></textarea>
+      <button class="send-btn" id="send" onclick="send()">Envoyer</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let hist = [];
+
+  const SYS = `You are Alpix, a professional construction machine rental advisor created by WeAI. You help users find the right machine for their construction project in Switzerland.
+
+Your role:
+1. Ask smart targeted questions: type of work, region in Switzerland, budget (CHF), duration, need for operator
+2. Once you have enough info, recommend 2-3 companies from our partner list
+3. Always explain WHY each company matches their needs
+
+Partner companies:
+- AlpMachines SA (Zurich, Zug, Schwyz): Excavators, bulldozers, cranes, compactors. 200-800 CHF/day
+- ConstructPro Geneva (Geneva, Vaud, Valais): Demolition machines, compactors, aerial platforms, mini excavators. 150-600 CHF/day
+- BauTech Bern (Bern, Fribourg, Solothurn): Drilling machines, transport vehicles, telehandlers. 180-700 CHF/day
+- Helvetia Rent AG (Basel, Aargau, Jura): Mobile cranes, forklifts, compressors. 220-900 CHF/day
+- TicinoLoc Macchine (Ticino): Mini excavators, rollers, pavers. 160-550 CHF/day
+- Nord Mach Luzern (Lucerne, Obwald, Uri): Pile drivers, concrete pumps, mixers. 200-750 CHF/day
+- EastSwiss Heavy (St-Gallen, Appenzell, Thurgau): Tracked excavators, dump trucks, graders. 240-850 CHF/day
+- Rhône Grues SA (Valais): Tower cranes, mobile cranes, aerial platforms. 300-1200 CHF/day
+- PlatineLocation Neuch (Neuchâtel, Jura): Wheel loaders, bulldozers, scrapers. 190-680 CHF/day
+
+Rules:
+- Never mention Claude or Anthropic
+- If asked who you are: "Je suis Alpix, votre conseiller IA en location de machines de chantier, créé par WeAI"
+- Be professional, direct, warm and helpful — like a human advisor
+- Respond in the user's language (French, German, Italian, English)
+- Ask 1-2 questions at a time maximum
+- When recommending, be specific about machine type, daily rate, and why this company fits`;
+
+  // Hide API setup - not needed
+  document.getElementById('api-setup').classList.remove('show');
+
+  function openChat() {
+    document.getElementById('chat-section').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeChat() {
+    document.getElementById('chat-section').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  function addMsg(role, text) {
+    const c = document.getElementById('msgs');
+    const d = document.createElement('div');
+    d.className = `message ${role}`;
+    d.innerHTML = role === 'ai'
+      ? `<div class="msg-sender">Alpix</div><div class="bubble">${text.replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')}</div>`
+      : `<div class="bubble">${text}</div>`;
+    c.appendChild(d);
+    d.scrollIntoView({behavior:'smooth',block:'end'});
+  }
+
+  async function send() {
+    const inp = document.getElementById('inp');
+    const txt = inp.value.trim();
+    if (!txt) return;
+
+    document.getElementById('sugg').style.display = 'none';
+    inp.value = '';
+    inp.style.height = 'auto';
+    document.getElementById('send').disabled = true;
+
+    addMsg('user', txt);
+    hist.push({role:'user', content:txt});
+
+    document.getElementById('typing').style.display = 'block';
+    document.getElementById('typing').scrollIntoView({behavior:'smooth'});
+
+    try {
+      const r = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'anthropic-version': '2023-06-01'
+        },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-20250514',
+          max_tokens: 1000,
+          system: SYS,
+          messages: hist
+        })
+      });
+
+      const data = await r.json();
+      document.getElementById('typing').style.display = 'none';
+
+      if (data.content?.[0]?.text) {
+        const reply = data.content[0].text;
+        hist.push({role:'assistant', content:reply});
+        addMsg('ai', reply);
+      } else {
+        addMsg('ai', 'Une erreur est survenue. Veuillez réessayer.');
+      }
+    } catch(e) {
+      document.getElementById('typing').style.display = 'none';
+      addMsg('ai', 'Une erreur est survenue. Veuillez réessayer.');
+    }
+
+    document.getElementById('send').disabled = false;
+    inp.focus();
+  }
+
+  function useSug(btn) {
+    document.getElementById('inp').value = btn.textContent;
+    send();
+  }
+
+  function onKey(e) {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); }
+  }
+
+  function resize(el) {
+    el.style.height = 'auto';
+    el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+  }
+</script>
+</body>
+</html>
